@@ -433,3 +433,17 @@ func TestDBParseStorage(t *testing.T) {
 		}
 	}
 }
+
+// Every Redis-protocol engine is a cache, ours included (thcache), so the
+// cache commands find it and the database commands do not.
+func TestCacheEngines(t *testing.T) {
+	for _, engine := range []string{"thcache-1", "valkey-9", "redis-7"} {
+		if !dbProductCache.owns(engine) || dbProductDatabase.owns(engine) {
+			t.Errorf("%s is not treated as a cache", engine)
+		}
+	}
+	if !dbProductDatabase.owns("postgres-17") {
+		t.Error("postgres is not treated as a database")
+	}
+}
+

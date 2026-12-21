@@ -27,7 +27,7 @@ type dbProduct struct {
 
 var (
 	dbProductDatabase = &dbProduct{group: "database", title: "Managed Database", noun: "database", example: "postgres|mysql|mariadb"}
-	dbProductCache    = &dbProduct{group: "cache", title: "Managed Cache", noun: "cache", example: "redis|valkey"}
+	dbProductCache    = &dbProduct{group: "cache", title: "Managed Cache", noun: "cache", example: "thcache|valkey"}
 )
 
 func (p *dbProduct) isCache() bool { return p.group == "cache" }
@@ -36,7 +36,7 @@ func (p *dbProduct) isCache() bool { return p.group == "cache" }
 // decides it: Redis-protocol engines are caches.
 func dbEngineProduct(engine string) string {
 	e := strings.ToLower(engine)
-	if strings.HasPrefix(e, "redis") || strings.HasPrefix(e, "valkey") {
+	if strings.HasPrefix(e, "redis") || strings.HasPrefix(e, "valkey") || strings.HasPrefix(e, "thcache") {
 		return "cache"
 	}
 	return "database"
